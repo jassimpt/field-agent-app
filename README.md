@@ -13,7 +13,6 @@ A Flutter app for recording shop visits when mobile coverage is unreliable. Each
 | --- | --- | --- |
 | Android 1.0.0 | [Download APK](downloads/field-agent-1.0.0.apk?raw=true) | Android 7.0 or later. Release build signed with a debug key for testing. |
 | iOS 1.0.0 | [Download unsigned IPA](downloads/field-agent-1.0.0-unsigned.ipa?raw=true) | iOS 15 or later. [Install on an iPhone with iloader](#install-on-an-iphone-with-iloader). |
-| Screen recording | Video pending | [Walk through offline recovery](#try-offline-recovery) |
 
 Both builds save visits offline. They use the default local [mock server addresses](#run-locally). To sync on a physical phone, rebuild with a reachable `VISIT_API` endpoint. For an iOS simulator, [run from source](#ios-simulator).
 
