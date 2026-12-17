@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/visit_header.dart';
+import '../../sync/widgets/sync_summary.dart';
 import '../controllers/todays_visits_controller.dart';
 import '../widgets/empty_visits.dart';
 import '../widgets/visit_card.dart';
@@ -45,7 +46,8 @@ class TodaysVisitsScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SyncSummary(),
+                  const SizedBox(height: 16),
                   Expanded(
                     child: state.visits.isEmpty
                         ? const EmptyVisits()

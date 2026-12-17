@@ -30,6 +30,12 @@ abstract final class AppText {
   static const today = 'Today’s visits';
   static const emptyTitle = 'No visits yet';
   static const emptyHint = 'Log your first shop visit to see it here.';
-  static const localOnly = 'Saved on device';
+  static const synced = 'Synced';
+  static const pending = 'Saved on device · Pending sync';
+  static const retrying = 'Saved on device · Will retry';
+  static const syncing = 'Syncing…';
+  static const retry = 'Retry now';
+  static String remaining(int count) =>
+      count == 1 ? '1 visit left to sync' : '$count visits left to sync';
   static String count(int total) => total == 1 ? '1 visit' : '$total visits';
 }

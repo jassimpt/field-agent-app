@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppTheme {
+  static const warning = Color(0xFF905000);
   static const primary = Color(0xFF006855);
   static const ink = Color(0xFF152D2A);
   static const border = Color(0xFFCFDAD7);

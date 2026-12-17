@@ -11,11 +11,11 @@ class LogVisitService {
   final Box<String> _visits;
   final ShopPhotoService photos;
 
-  Future<void> save(Visit visit, Uint8List photo) async {
+  Future<int> save(Visit visit, Uint8List photo) async {
     final file = await photos.create(visit.photoName!);
     try {
       await file.writeAsBytes(photo, flush: true);
-      await _visits.add(visit.encode());
+      return await _visits.add(visit.encode());
     } catch (_) {
       if (await file.exists()) await file.delete();
       rethrow;

@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:field_agent_logger/app/app.dart';
 import 'package:field_agent_logger/core/constants/app_text.dart';
+import 'package:field_agent_logger/core/network/visit_api.dart';
 import 'package:field_agent_logger/core/widgets/shop_photo.dart';
 import 'package:field_agent_logger/features/log_visit/controllers/log_visit_controller.dart';
 import 'package:field_agent_logger/features/log_visit/models/visit.dart';
@@ -14,6 +16,17 @@ import 'package:flutter/services.dart' show PlatformException;
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
+class OfflineApi extends VisitApi {
+  OfflineApi() : super(Uri());
+  late final attempted = Completer<void>();
+
+  @override
+  Future<void> upload(String id, Map<String, dynamic> payload) async {
+    if (!attempted.isCompleted) attempted.complete();
+    throw const SocketException('Offline');
+  }
+}
 
 class TestPhotos extends ShopPhotoService {
   TestPhotos(super.directory, this.selection);
@@ -106,7 +119,9 @@ void main() {
     tester.view.physicalSize = const Size(390, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(FieldAgentApp(visits: box, photos: photos));
+    await tester.pumpWidget(
+      FieldAgentApp(visits: box, photos: photos, api: OfflineApi()),
+    );
     await tester.tap(find.text(AppText.logVisit));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '  ');
@@ -158,7 +173,10 @@ void main() {
       tester.view.physicalSize = const Size(375, 812);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(FieldAgentApp(visits: box, photos: photos));
+      final api = OfflineApi();
+      await tester.pumpWidget(
+        FieldAgentApp(visits: box, photos: photos, api: api),
+      );
       expect(find.text(AppText.emptyTitle), findsOneWidget);
       await tester.tap(find.text(AppText.logVisit));
       await tester.pumpAndSettle();
@@ -179,9 +197,8 @@ void main() {
       await tester.drag(find.byType(ListView), const Offset(0, -400));
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
-        final saved = box.watch().first;
         await tester.tap(find.text(AppText.save));
-        await saved.timeout(const Duration(seconds: 3));
+        await api.attempted.future.timeout(const Duration(seconds: 3));
         await box.flush();
       });
       await tester.pumpAndSettle();
@@ -190,8 +207,10 @@ void main() {
       expect(find.text('Corner shop'), findsOneWidget);
       expect(find.text('Deliver Friday'), findsOneWidget);
       expect(find.text(AppText.order), findsOneWidget);
-      expect(find.text(AppText.localOnly), findsOneWidget);
+      expect(find.text(AppText.retrying), findsOneWidget);
       expect(find.byType(ShopPhoto), findsOneWidget);
+      expect(find.text(AppText.retry), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
     },
   );
 

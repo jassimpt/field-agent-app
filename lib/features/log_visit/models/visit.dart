@@ -19,6 +19,7 @@ class Visit {
     required this.note,
     required this.visitedAt,
     this.photoName,
+    this.localKey,
   });
 
   final String shop;
@@ -26,6 +27,7 @@ class Visit {
   final String note;
   final DateTime visitedAt;
   final String? photoName;
+  final int? localKey;
 
   String encode() => jsonEncode({
     if (photoName != null) 'photoName': photoName,
@@ -35,9 +37,10 @@ class Visit {
     'visitedAt': visitedAt.toUtc().toIso8601String(),
   });
 
-  factory Visit.decode(String value) {
+  factory Visit.decode(String value, {int? key}) {
     final data = jsonDecode(value) as Map<String, dynamic>;
     return Visit(
+      localKey: key,
       photoName: data['photoName'],
       shop: data['shop'],
       outcome: VisitOutcome.values.byName(data['outcome']),

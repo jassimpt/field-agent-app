@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../log_visit/models/visit.dart';
+import '../../sync/widgets/visit_sync_status.dart';
 import 'saved_shop_photo.dart';
 
 class VisitCard extends StatelessWidget {
@@ -56,19 +56,7 @@ class VisitCard extends StatelessWidget {
             SavedShopPhoto(name: name),
           ],
           const SizedBox(height: 14),
-          const Row(
-            children: [
-              Icon(
-                Icons.phone_iphone_rounded,
-                size: 15,
-                color: AppTheme.primary,
-              ),
-              SizedBox(width: 5),
-              Flexible(
-                child: Text(AppText.localOnly, style: TextStyle(fontSize: 12)),
-              ),
-            ],
-          ),
+          VisitSyncStatus(visitKey: visit.localKey!),
         ],
       ),
     );

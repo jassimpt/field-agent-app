@@ -16,7 +16,7 @@ class LogVisitController extends ChangeNotifier {
   final LogVisitService _service;
   final shop = TextEditingController();
   final note = TextEditingController();
-  final VoidCallback? onSaved;
+  final ValueChanged<int>? onSaved;
   VisitOutcome? _outcome;
   SaveStatus _status = SaveStatus.idle;
   Uint8List? _photo;
@@ -102,8 +102,9 @@ class LogVisitController extends ChangeNotifier {
     );
     _status = SaveStatus.saving;
     notifyListeners();
+    final int key;
     try {
-      await _service.save(visit, photo);
+      key = await _service.save(visit, photo);
     } catch (_) {
       _status = SaveStatus.failed;
       if (!_disposed) notifyListeners();
@@ -118,7 +119,7 @@ class LogVisitController extends ChangeNotifier {
     note.clear();
     _status = SaveStatus.idle;
     notifyListeners();
-    onSaved?.call();
+    onSaved?.call(key);
   }
 
   @override
