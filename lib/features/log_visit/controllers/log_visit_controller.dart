@@ -5,18 +5,17 @@ import '../services/log_visit_service.dart';
 import '../states/save_status.dart';
 
 class LogVisitController extends ChangeNotifier {
-  LogVisitController(this._service) : _latest = _service.latest;
+  LogVisitController(this._service, {this.onSaved});
 
   final LogVisitService _service;
   final shop = TextEditingController();
   final note = TextEditingController();
-  Visit? _latest;
+  final VoidCallback? onSaved;
   VisitOutcome? _outcome;
   SaveStatus _status = SaveStatus.idle;
   bool _submitted = false;
   bool _disposed = false;
 
-  Visit? get latest => _latest;
   VisitOutcome? get outcome => _outcome;
   bool get saving => _status == SaveStatus.saving;
   bool get failed => _status == SaveStatus.failed;
@@ -56,13 +55,13 @@ class LogVisitController extends ChangeNotifier {
       return;
     }
     if (_disposed) return;
-    _latest = visit;
     _submitted = false;
     _outcome = null;
     shop.clear();
     note.clear();
     _status = SaveStatus.idle;
     notifyListeners();
+    onSaved?.call();
   }
 
   @override

@@ -11,7 +11,6 @@ class SaveVisitFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<LogVisitController>();
-    final latest = controller.latest;
     return Column(
       children: [
         FilledButton.icon(
@@ -23,11 +22,7 @@ class SaveVisitFooter extends StatelessWidget {
         Semantics(
           liveRegion: true,
           child: Text(
-            controller.failed
-                ? AppText.saveFailed
-                : latest == null
-                ? AppText.offline
-                : AppText.lastSaved(latest.shop),
+            controller.failed ? AppText.saveFailed : AppText.offline,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: controller.failed

@@ -16,5 +16,9 @@ abstract final class AppText {
   static const saving = 'Saving…';
   static const saveFailed = 'Couldn’t save this visit. Try again.';
   static const offline = 'Visits are saved on this device, even offline.';
-  static String lastSaved(String shop) => 'Last saved on this device · $shop';
+  static const today = 'Today’s visits';
+  static const emptyTitle = 'No visits yet';
+  static const emptyHint = 'Log your first shop visit to see it here.';
+  static const localOnly = 'Saved on device';
+  static String count(int total) => total == 1 ? '1 visit' : '$total visits';
 }

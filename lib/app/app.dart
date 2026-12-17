@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../core/constants/app_text.dart';
@@ -6,22 +7,38 @@ import '../core/theme/app_theme.dart';
 import '../features/log_visit/controllers/log_visit_controller.dart';
 import '../features/log_visit/screens/log_visit_screen.dart';
 import '../features/log_visit/services/log_visit_service.dart';
+import '../features/todays_visits/controllers/todays_visits_controller.dart';
+import '../features/todays_visits/screens/todays_visits_screen.dart';
+import '../features/todays_visits/services/todays_visits_service.dart';
 
 class FieldAgentApp extends StatelessWidget {
-  const FieldAgentApp({super.key, required this.service});
+  const FieldAgentApp({super.key, required this.visits});
 
-  final LogVisitService service;
+  final Box<String> visits;
+  static const _logVisit = '/log-visit';
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => LogVisitController(service),
-      child: MaterialApp(
-        title: AppText.title,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        home: const LogVisitScreen(),
+    return MaterialApp(
+      title: AppText.title,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      home: ChangeNotifierProvider(
+        create: (context) => TodaysVisitsController(
+          TodaysVisitsService(visits),
+          openForm: () => Navigator.pushNamed<void>(context, _logVisit),
+        ),
+        child: const TodaysVisitsScreen(),
       ),
+      routes: {
+        _logVisit: (context) => ChangeNotifierProvider(
+          create: (_) => LogVisitController(
+            LogVisitService(visits),
+            onSaved: () => Navigator.pop(context),
+          ),
+          child: const LogVisitScreen(),
+        ),
+      },
     );
   }
 }
