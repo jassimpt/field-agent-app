@@ -18,14 +18,17 @@ class Visit {
     required this.outcome,
     required this.note,
     required this.visitedAt,
+    this.photoName,
   });
 
   final String shop;
   final VisitOutcome outcome;
   final String note;
   final DateTime visitedAt;
+  final String? photoName;
 
   String encode() => jsonEncode({
+    if (photoName != null) 'photoName': photoName,
     'shop': shop,
     'outcome': outcome.name,
     'note': note,
@@ -35,6 +38,7 @@ class Visit {
   factory Visit.decode(String value) {
     final data = jsonDecode(value) as Map<String, dynamic>;
     return Visit(
+      photoName: data['photoName'],
       shop: data['shop'],
       outcome: VisitOutcome.values.byName(data['outcome']),
       note: data['note'],

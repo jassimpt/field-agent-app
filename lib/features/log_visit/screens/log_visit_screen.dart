@@ -7,6 +7,7 @@ import '../../../core/widgets/field_section.dart';
 import '../controllers/log_visit_controller.dart';
 import '../widgets/outcome_picker.dart';
 import '../widgets/save_visit_footer.dart';
+import '../widgets/shop_photo_field.dart';
 
 class LogVisitScreen extends StatelessWidget {
   const LogVisitScreen({super.key});
@@ -15,7 +16,7 @@ class LogVisitScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<LogVisitController>();
     return PopScope(
-      canPop: !controller.saving,
+      canPop: !controller.busy,
       child: Scaffold(
         body: SafeArea(
           child: Center(
@@ -69,6 +70,8 @@ class LogVisitScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 22),
+                  const ShopPhotoField(),
                   const SizedBox(height: 26),
                   const SaveVisitFooter(),
                 ],

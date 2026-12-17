@@ -10,6 +10,17 @@ abstract final class AppText {
   static const followUp = 'Follow-up needed';
   static const noOrder = 'No order';
   static const closed = 'Shop closed';
+  static const photo = 'Shop front photo';
+  static const camera = 'Camera';
+  static const gallery = 'Gallery';
+  static const remove = 'Remove photo';
+  static const missingPhoto = 'Add a shop front photo';
+  static const photoFailed =
+      'Couldn’t load the photo. Try another image or source.';
+  static const denied = 'Photo access denied. Check permissions in Settings.';
+  static const noCamera =
+      'Camera unavailable. Choose a photo from the gallery.';
+  static const unavailable = 'Photo unavailable';
   static const note = 'Note (optional)';
   static const noteHint = 'Add details or next steps';
   static const save = 'Save visit';

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../log_visit/models/visit.dart';
+import 'saved_shop_photo.dart';
 
 class VisitCard extends StatelessWidget {
   const VisitCard({super.key, required this.visit});
@@ -49,6 +50,10 @@ class VisitCard extends StatelessWidget {
           if (visit.note.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(visit.note),
+          ],
+          if (visit.photoName case final name?) ...[
+            const SizedBox(height: 12),
+            SavedShopPhoto(name: name),
           ],
           const SizedBox(height: 14),
           const Row(

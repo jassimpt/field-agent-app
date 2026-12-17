@@ -14,7 +14,7 @@ class SaveVisitFooter extends StatelessWidget {
     return Column(
       children: [
         FilledButton.icon(
-          onPressed: controller.saving ? null : controller.save,
+          onPressed: controller.busy ? null : controller.save,
           icon: const Icon(Icons.check_rounded),
           label: Text(controller.saving ? AppText.saving : AppText.save),
         ),
