@@ -9,11 +9,23 @@ A Flutter app for recording shop visits when mobile coverage is unreliable. Each
 
 ## Downloads and demo
 
-| Resource | Link status | Available now |
+| Resource | Download | Requirements |
 | --- | --- | --- |
-| Android APK | Download pending | [Build a test APK](#android-apk) |
-| iOS build | Download pending | [Run on the iOS simulator](#ios-simulator) |
+| Android 1.0.0 | [Download APK](downloads/field-agent-1.0.0.apk?raw=true) | Android 7.0 or later. Release build signed with a debug key for testing. |
+| iOS 1.0.0 | [Download unsigned IPA](downloads/field-agent-1.0.0-unsigned.ipa?raw=true) | iOS 15 or later. [Install on an iPhone with iloader](#install-on-an-iphone-with-iloader). |
 | Screen recording | Video pending | [Walk through offline recovery](#try-offline-recovery) |
+
+Both builds save visits offline. They use the default local [mock server addresses](#run-locally). To sync on a physical phone, rebuild with a reachable `VISIT_API` endpoint. For an iOS simulator, [run from source](#ios-simulator).
+
+### Install on an iPhone with iloader
+
+The IPA is unsigned. [iloader](https://iloader.app/) signs it with your Apple Account and installs it on your iPhone.
+
+1. Download the unsigned IPA from the table above and install the [official iloader desktop app](https://iloader.app/) on your computer.
+2. Connect your unlocked iPhone by USB. If prompted, confirm that you trust your computer.
+3. Open iloader, select your iPhone and sign in with your Apple Account.
+4. Import `field-agent-1.0.0-unsigned.ipa` in iloader and follow the prompts to sign and install it.
+5. Open **Field Agent Logger** on your iPhone.
 
 ## Run locally
 
@@ -47,13 +59,13 @@ flutter run --dart-define=VISIT_API=https://your-server.example/visits
 
 ### Android APK
 
-To create a debug APK for testing, run the following from the project root.
+To reproduce the Android download, run the following from the project root.
 
 ```sh
-flutter build apk --debug
+flutter build apk --release
 ```
 
-The APK is written to `build/app/outputs/flutter-apk/app-debug.apk`. To sync from a physical phone, add the `--dart-define=VISIT_API=...` argument shown above when building.
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. To sync from a physical phone, add the `--dart-define=VISIT_API=...` argument shown above when building.
 
 ### iOS simulator
 
